@@ -58,10 +58,18 @@ export class GameRoom {
     this.room.onUserLeave(() => this.emit());
     this.profile.onChange(() => this.emit());
     this.game.onChange(() => this.emit());
-    this.room.onError((error) => {
-      this.lastError = error;
-      this.emit();
+this.room.onError((error) => {
+    console.error('[TRYSTERO ERROR]', {
+        code: error.code,
+        message: error.message,
+        turnConfigured: error.turnConfigured,
+        peerId: error.peerId,
+        cause: error.cause
     });
+
+    this.lastError = error;
+    this.emit();
+});
     this.actions.chat.onMessage((message, context) => {
       this.emit('chat', { ...message, userId: context.userId });
     });
