@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101713" />
+  <meta name="description" content="WAYFARER — a cooperative journey for two." />
+  <title>WAYFARER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+    <header class="topbar"><a class="wordmark" href="#" aria-label="WAYFARER home"><span class="mark">W</span><span>WAYFARER</span></a><div class="top-meta"><span class="status-dot"></span><span>CO-OP FIELD TEST / 01</span></div></header>
+    <main id="screen" class="screen"><section class="loading"><div class="loader"></div><p>Preparing the journey…</p></section></main>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

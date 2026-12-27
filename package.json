@@ -1,0 +1,11 @@
+{
+  "name": "wayfarer-coop-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A two-player peer-to-peer cooperative browser game prototype.",
+  "scripts": {
+    "serve": "python -m http.server 8080",
+    "test": "node --test"
+  }
+}

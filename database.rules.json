@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": false,
+    "publicRooms": {
+      "$roomCode": {
+        ".write": "auth != null && ((!data.exists() && newData.child('ownerId').val() === auth.uid) || (data.exists() && data.child('ownerId').val() === auth.uid) || (!newData.exists() && data.child('updatedAt').val() < now - 120000))",
+        ".validate": "newData.hasChildren(['code', 'hostName', 'playerCount', 'status', 'updatedAt', 'ownerId'])",
+        "code": { ".validate": "$roomCode.matches(/^[A-HJ-NP-Z2-9]{6}$/) && newData.val() === $roomCode" },
+        "hostName": { ".validate": "newData.isString() && newData.val().length <= 18" },
+        "playerCount": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2" },
+        "status": { ".validate": "newData.val() === 'lobby' || newData.val() === 'playing'" },
+        "updatedAt": { ".validate": "newData.isNumber()" },
+        "ownerId": { ".validate": "newData.isString() && newData.val() === auth.uid" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
