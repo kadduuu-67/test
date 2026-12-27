@@ -2,7 +2,7 @@
 
 A browser-based, first-person cooperative prototype. One player can be assigned limited vision while the other guides them through **The Long Road**. The frontend is static and can be hosted on GitHub Pages.
 
-## What is included
+## What is included k
 
 - Three.js low-poly forest road, first-person camera, WASD movement, mouse look, sprint, jump, simple player/rock collision and a two-player finish condition.
 - Trystero Nostr strategy for peer discovery/signalling. Trystero's WebRTC data channels carry lobby state, chat and gameplay input/snapshots.
